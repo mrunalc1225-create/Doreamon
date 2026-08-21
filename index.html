@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Doraemon 💙</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Comic Sans MS", cursive;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #7ddcff, #d9f7ff, #ffc9e8);
+        }
+
+        /* Floating Background */
+        .bubble {
+            position: fixed;
+            font-size: 30px;
+            animation: float 6s linear infinite;
+            opacity: 0.8;
+            z-index: 0;
+        }
+
+        .b1 { left: 5%; top: 80%; animation-delay: 0s; }
+        .b2 { left: 20%; top: 90%; animation-delay: 2s; }
+        .b3 { left: 70%; top: 85%; animation-delay: 1s; }
+        .b4 { left: 90%; top: 75%; animation-delay: 3s; }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-110vh);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        /* Balloons */
+        .balloons {
+            font-size: 45px;
+            letter-spacing: 15px;
+            animation: swing 2s infinite alternate;
+        }
+
+        @keyframes swing {
+            from { transform: rotate(-2deg); }
+            to { transform: rotate(2deg); }
+        }
+
+        /* Heading */
+        h1 {
+            margin-top: 15px;
+            color: #006dcc;
+            font-size: clamp(35px, 8vw, 65px);
+            text-shadow: 3px 3px white;
+            animation: pop 1.5s infinite alternate;
+        }
+
+        @keyframes pop {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 22px;
+            color: #ff4f91;
+            margin: 10px;
+        }
+
+        /* Doraemon Cartoon */
+        .doraemon {
+            margin: 25px auto;
+            width: 210px;
+            height: 210px;
+            background: #159bd7;
+            border-radius: 50%;
+            position: relative;
+            border: 5px solid #087bb5;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .face {
+            position: absolute;
+            background: white;
+            width: 175px;
+            height: 145px;
+            border-radius: 50%;
+            bottom: 5px;
+            left: 13px;
+        }
+
+        .eye {
+            position: absolute;
+            background: white;
+            width: 45px;
+            height: 55px;
+            border: 3px solid #222;
+            border-radius: 50%;
+            top: 25px;
+        }
+
+        .eye.left {
+            left: 38px;
+        }
+
+        .eye.right {
+            right: 38px;
+        }
+
+        .eye::after {
+            content: "";
+            position: absolute;
+            background: #111;
+            width: 10px;
+            height: 17px;
+            border-radius: 50%;
+            top: 20px;
+            left: 16px;
+        }
+
+        .nose {
+            position: absolute;
+            background: #e60026;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            top: 73px;
+            left: 77px;
+        }
+
+        .mouth {
+            position: absolute;
+            width: 90px;
+            height: 45px;
+            border-bottom: 4px solid #222;
+            border-radius: 50%;
+            top: 82px;
+            left: 42px;
+        }
+
+        .bell {
+            position: absolute;
+            background: #ffd21f;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            bottom: -18px;
+            left: 85px;
+            border: 3px solid #d99b00;
+        }
+
+        .bell::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 5px;
+            background: #a87500;
+            bottom: 5px;
+            left: 9px;
+        }
+
+        /* Card */
+        .card {
+            background: rgba(255,255,255,0.9);
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 30px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.18);
+            border: 4px solid white;
+        }
+
+        .card h2 {
+            color: #006dcc;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .cake {
+            font-size: 80px;
+            margin: 15px;
+            animation: cake 1s infinite alternate;
+        }
+
+        @keyframes cake {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+
+        /* Button */
+        button {
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #0077cc, #ff5ca8);
+            color: white;
+            font-size: 20px;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #surprise {
+            display: none;
+            margin-top: 25px;
+            font-size: 23px;
+            color: #ff4081;
+            animation: pop 0.5s;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #555;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Cute Elements -->
+    <div class="bubble b1">💙</div>
+    <div class="bubble b2">⭐</div>
+    <div class="bubble b3">🎀</div>
+    <div class="bubble b4">💗</div>
+
+    <div class="container">
+
+        <!-- Balloons -->
+        <div class="balloons">
+            🎈 🎈 🎈 🎈 🎈
+        </div>
+
+        <!-- Main Heading -->
+        <h1>🎉 Happy Birthday 🎉</h1>
+
+        <div class="subtitle">
+            💙 Doraemon's Special Birthday 💙
+        </div>
+
+        <!-- Cute Doraemon Cartoon -->
+        <div class="doraemon">
+
+            <div class="face">
+
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+
+                <div class="nose"></div>
+
+                <div class="mouth"></div>
+
+            </div>
+
+            <div class="bell"></div>
+
+        </div>
+
+        <!-- Birthday Card -->
+        <div class="card">
+
+            <h2>🎂 Happy Birthday Doraemon! 🎂</h2>
+
+            <p>
+                Dear Doraemon 💙
+                <br><br>
+
+                You are the cutest robot from the future! 🤖💙
+                <br>
+
+                May your birthday be filled with
+                happiness, laughter and lots of
+                yummy Dorayaki! 🍩😋
+            </p>
+
+            <div class="cake">
+                🎂
+            </div>
+
+            <button onclick="surprise()">
+                🎁 Open Surprise 🎁
+            </button>
+
+            <div id="surprise">
+                ✨💙 SURPRISE! 💙✨
+                <br><br>
+                🎊 HAPPY BIRTHDAY DORAEMON 🎊
+                <br>
+                🌸 Keep Smiling Always! 🌸
+                <br><br>
+                💙 🥳 🎈 🎂 🎁 🎀 💙
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Made with 💙 &nbsp; | &nbsp; Doraemon Birthday Special
+        </div>
+
+    </div>
+
+    <script>
+
+        function surprise() {
+
+            document.getElementById("surprise").style.display = "block";
+
+            // Create falling hearts
+            for (let i = 0; i < 30; i++) {
+
+                let heart = document.createElement("div");
+
+                heart.innerHTML = "💙";
+
+                heart.style.position = "fixed";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.top = "-30px";
+                heart.style.fontSize = "25px";
+                heart.style.zIndex = "10";
+
+                document.body.appendChild(heart);
+
+                heart.animate(
+                    [
+                        { transform: "translateY(0) rotate(0deg)" },
+                        { transform: "translateY(110vh) rotate(360deg)" }
+                    ],
+                    {
+                        duration: 3000 + Math.random() * 3000,
+                        easing: "linear"
+                    }
+                );
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
